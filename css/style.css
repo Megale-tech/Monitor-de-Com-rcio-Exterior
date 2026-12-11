@@ -203,8 +203,8 @@ select:focus, .busca:focus, button:focus-visible { outline: 2px solid var(--verd
 .destaque__trilho span { display: block; height: 100%; background: var(--verde); border-radius: 99px; }
 
 /* ---------------- PIZZA ---------------- */
-.pizza { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-.pizza__grafico { flex: 1 1 240px; max-width: 300px; margin: 0 auto; }
+.pizza { display: flex; flex-direction: column; gap: 24px; align-items: center; }
+.pizza__grafico { width: 100%; max-width: 320px; margin: 0 auto; }
 .pizza__grafico svg { width: 100%; height: auto; display: block; }
 .fatia { stroke: #fff; stroke-width: 2; cursor: pointer; transition: opacity .2s, transform .2s; transform-origin: 150px 150px; }
 .fatia:hover, .fatia:focus { transform: scale(1.03); outline: none; }
@@ -213,7 +213,7 @@ select:focus, .busca:focus, button:focus-visible { outline: 2px solid var(--verd
 .pizza__centro-valor { font-size: 22px; font-weight: 700; fill: var(--azul-noite); }
 .pizza__centro-rotulo { font-size: 11px; fill: var(--texto-suave); }
 
-.legenda { list-style: none; margin: 0; padding: 0; flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; }
+.legenda { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
 .legenda__item {
   display: flex; align-items: center; gap: 8px;
   padding: 5px 8px; border-radius: 8px;
@@ -283,7 +283,7 @@ select:focus, .busca:focus, button:focus-visible { outline: 2px solid var(--verd
   box-shadow: var(--sombra);
 }
 
-.rodape { text-align: center; color: var(--texto-suave); font-size: .82rem; padding: 0 16px 32px; }
+.rodape { text-align: center; color: var(--texto-suave); font-size: .82rem; padding: 0 16px 32px; line-height: 1.8; }
 .rodape a { color: var(--verde); }
 
 @keyframes brilho { to { background-position: -200% 0; } }
@@ -297,5 +297,6 @@ select:focus, .busca:focus, button:focus-visible { outline: 2px solid var(--verd
 }
 @media (max-width: 640px) {
   .kpis, .destaques { grid-template-columns: 1fr; }
+  .legenda { grid-template-columns: 1fr; }
   .botao { margin-left: 0; width: 100%; }
 }
