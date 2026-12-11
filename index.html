@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor de Comércio Exterior · Comex Stat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo">
+    <div class="topo__marca">
+      <span class="topo__icone" aria-hidden="true">⛴</span>
+      <div>
+        <h1>Monitor de Comércio Exterior</h1>
+        <p>Para onde o Brasil exporta e o quê. (dados oficiais do Comex Stat (MDIC)) </p>
+      </div>
+    </div>
+    <span id="status-api" class="selo selo--carregando">Conectando à API…</span>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== FILTROS ===== -->
+    <section class="filtros" aria-label="Filtros">
+      <div class="campo">
+        <label for="filtro-ano">Ano</label>
+        <select id="filtro-ano"></select>
+      </div>
+
+      <div class="campo">
+        <span class="campo__rotulo">Fluxo</span>
+        <div class="alternador" role="radiogroup" aria-label="Fluxo comercial">
+          <button type="button" class="alternador__opcao ativo" data-fluxo="export" role="radio" aria-checked="true">Exportação</button>
+          <button type="button" class="alternador__opcao" data-fluxo="import" role="radio" aria-checked="false">Importação</button>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="filtro-fatias">Países no gráfico</label>
+        <select id="filtro-fatias">
+          <option value="5">Top 5</option>
+          <option value="8" selected>Top 8</option>
+          <option value="10">Top 10</option>
+        </select>
+      </div>
+
+      <button type="button" id="btn-atualizar" class="botao">↻ Atualizar</button>
+    </section>
+
+    <p id="aviso" class="aviso" hidden></p>
+
+    <!-- ===== KPIs ===== -->
+    <section class="kpis" aria-label="Indicadores">
+      <article class="kpi">
+        <span class="kpi__rotulo">Valor total (FOB)</span>
+        <strong class="kpi__valor" id="kpi-fob">—</strong>
+        <small class="kpi__extra" id="kpi-fob-extenso"></small>
+      </article>
+      <article class="kpi">
+        <span class="kpi__rotulo">Peso líquido</span>
+        <strong class="kpi__valor" id="kpi-kg">—</strong>
+        <small class="kpi__extra" id="kpi-kg-extenso"></small>
+      </article>
+      <article class="kpi">
+        <span class="kpi__rotulo">Preço médio</span>
+        <strong class="kpi__valor" id="kpi-preco">—</strong>
+        <small class="kpi__extra">US$ FOB por kg</small>
+      </article>
+      <article class="kpi">
+        <span class="kpi__rotulo">Parceiros comerciais</span>
+        <strong class="kpi__valor" id="kpi-paises">—</strong>
+        <small class="kpi__extra">países com registro no período</small>
+      </article>
+    </section>
+
+    <!-- ===== DESTAQUES: CHINA / EUA / ARGENTINA ===== -->
+    <section class="destaques" id="destaques" aria-label="Principais parceiros"></section>
+
+    <!-- ===== GRÁFICOS ===== -->
+    <section class="grade">
+      <article class="painel">
+        <header class="painel__topo">
+          <h2>Fatia por país</h2>
+          <small>Clique numa fatia para ver os produtos daquele país</small>
+        </header>
+        <div class="pizza">
+          <div class="pizza__grafico" id="grafico-pizza"></div>
+          <ul class="legenda" id="legenda-pizza"></ul>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel__topo">
+          <h2 id="titulo-produtos">Principais produtos</h2>
+          <button type="button" id="btn-limpar-pais" class="link" hidden>✕ ver todos os países</button>
+        </header>
+        <div id="grafico-produtos" class="barras"></div>
+      </article>
+    </section>
+
+    <!-- ===== TABELA ===== -->
+    <section class="painel">
+      <header class="painel__topo">
+        <h2>Ranking de países</h2>
+        <input type="search" id="busca-pais" class="busca" placeholder="Buscar país…" aria-label="Buscar país">
+      </header>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>País</th>
+              <th class="num">Valor (US$ FOB)</th>
+              <th class="num">Peso (kg)</th>
+              <th class="num">US$/kg</th>
+              <th class="num">Participação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-paises"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Fonte: <a href="https://comexstat.mdic.gov.br" target="_blank" rel="noopener">Comex Stat — MDIC/Secex</a>
+    · <span id="ultima-atualizacao"></span>
+  </footer>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <!-- Ordem importa: utilitários primeiro, app por último -->
+  <script src="js/pipes.js"></script>
+  <script src="js/dados-offline.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/graficos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
