@@ -4,6 +4,8 @@
 
 🔗 **[Ver o projeto no ar](https://megale-tech.github.io/Monitor-de-Com-rcio-Exterior/)**
 
+![Painel do Monitor de Comércio Exterior com as exportações brasileiras de 2025](docs/preview.jpg)
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
@@ -51,6 +53,8 @@ O projeto foi feito com **HTML, CSS e JavaScript puro, sem nenhuma biblioteca ou
 ├── index.html            estrutura semântica da página
 ├── css/
 │   └── style.css         visual: variáveis CSS, Grid, Flexbox, animações, responsivo
+├── docs/
+│   └── preview.jpg       captura do painel usada neste README
 └── js/
     ├── pipes.js          formatação de valores (US$, kg, %, datas)
     ├── api.js            comunicação com a API: fetch, cache, nova tentativa, timeout
