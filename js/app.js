@@ -9,8 +9,20 @@
     { busca: 'argentina', iso: 'ar', rotulo: 'Argentina' }
   ];
 
-  // Bandeiras em imagem: o Windows não desenha emoji de bandeira (mostra só "CN", "US"...)
-  const bandeira = d => `<img class="destaque__bandeira" src="https://flagcdn.com/w80/${d.iso}.png" alt="" width="40" height="27" loading="lazy">`;
+  // Bandeiras desenhadas em SVG: o Windows não exibe emoji de bandeira (mostra só "CN", "US"...)
+  // e assim não dependemos de nenhum site externo.
+  const SVG_BANDEIRAS = {
+    cn: `<rect width="30" height="20" fill="#de2910"/>
+         <polygon fill="#ffde00" points="5,2.2 5.9,4.9 8.8,4.9 6.5,6.6 7.3,9.3 5,7.6 2.7,9.3 3.5,6.6 1.2,4.9 4.1,4.9"/>
+         <circle cx="10" cy="2.5" r=".8" fill="#ffde00"/><circle cx="12" cy="4.5" r=".8" fill="#ffde00"/>
+         <circle cx="12" cy="7.5" r=".8" fill="#ffde00"/><circle cx="10" cy="9.5" r=".8" fill="#ffde00"/>`,
+    us: `<rect width="30" height="20" fill="#fff"/>
+         ${[0, 2, 4, 6, 8, 10, 12].map(i => `<rect y="${i * 20 / 13}" width="30" height="${20 / 13}" fill="#b22234"/>`).join('')}
+         <rect width="13" height="${20 * 7 / 13}" fill="#3c3b6e"/>`,
+    ar: `<rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.67" fill="#fff"/>
+         <circle cx="15" cy="10" r="2" fill="#f6b40e"/>`
+  };
+  const bandeira = d => `<svg class="destaque__bandeira" viewBox="0 0 30 20" aria-hidden="true">${SVG_BANDEIRAS[d.iso]}</svg>`;
 
   const estado = {
     ano: null,
