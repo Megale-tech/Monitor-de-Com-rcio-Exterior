@@ -4,10 +4,13 @@
 (() => {
   const $ = id => document.getElementById(id);
   const DESTAQUES = [
-    { busca: 'china', bandeira: '🇨🇳', rotulo: 'China' },
-    { busca: 'estados unidos', bandeira: '🇺🇸', rotulo: 'Estados Unidos' },
-    { busca: 'argentina', bandeira: '🇦🇷', rotulo: 'Argentina' }
+    { busca: 'china', iso: 'cn', rotulo: 'China' },
+    { busca: 'estados unidos', iso: 'us', rotulo: 'Estados Unidos' },
+    { busca: 'argentina', iso: 'ar', rotulo: 'Argentina' }
   ];
+
+  // Bandeiras em imagem: o Windows não desenha emoji de bandeira (mostra só "CN", "US"...)
+  const bandeira = d => `<img class="destaque__bandeira" src="https://flagcdn.com/w80/${d.iso}.png" alt="" width="40" height="27" loading="lazy">`;
 
   const estado = {
     ano: null,
@@ -174,12 +177,12 @@
       card.className = 'destaque';
       if (!pais) {
         card.disabled = true;
-        card.innerHTML = `<span class="destaque__bandeira">${d.bandeira}</span><div><h3>${d.rotulo}</h3><p>Sem registro no período</p></div>`;
+        card.innerHTML = `${bandeira(d)}<div><h3>${d.rotulo}</h3><p>Sem registro no período</p></div>`;
       } else {
         const fatia = pais.fob / estado.totalFob;
         if (estado.paisSelecionado?.nome === pais.nome) card.classList.add('destaque--ativo');
         card.innerHTML = `
-          <span class="destaque__bandeira" aria-hidden="true">${d.bandeira}</span>
+          ${bandeira(d)}
           <div class="destaque__corpo">
             <h3>${d.rotulo} <small>${indice + 1}º no ranking</small></h3>
             <strong>${Pipes.dolarCompacto(pais.fob)}</strong>

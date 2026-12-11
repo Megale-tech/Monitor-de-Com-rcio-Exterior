@@ -193,7 +193,7 @@ select:focus, .busca:focus, button:focus-visible { outline: 2px solid var(--verd
 .destaque:not(:disabled):hover { transform: translateY(-2px); border-color: var(--verde); }
 .destaque--ativo { border-color: var(--verde); background: var(--verde-claro); }
 .destaque:disabled { opacity: .6; cursor: default; }
-.destaque__bandeira { font-size: 2rem; line-height: 1; }
+.destaque__bandeira { width: 40px; height: 27px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--borda); flex-shrink: 0; margin-top: 2px; }
 .destaque__corpo { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .destaque h3 { font-size: .95rem; display: flex; justify-content: space-between; gap: 8px; }
 .destaque h3 small { color: var(--texto-suave); font-weight: 500; }
